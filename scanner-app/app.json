@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Parcel Hub Scanner",
+    "slug": "scanner-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.parcelhub.scanner"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.parcelhub.scanner"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Parcel Hub Scanner to access your camera for barcode scanning."
+        }
+      ]
+    ]
+  }
+}

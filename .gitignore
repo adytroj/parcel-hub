@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build output
+dist/
+web-dashboard/dist/
+caller-app/dist/
+scanner-app/dist/
+
+# Expo
+.expo/
+*.jks
+*.keystore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

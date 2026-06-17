@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Parcel Hub Caller",
+    "slug": "caller-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": { "backgroundColor": "#ffffff" },
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.parcelhub.caller" },
+    "android": { "adaptiveIcon": { "backgroundColor": "#ffffff" }, "package": "com.parcelhub.caller" }
+  }
+}
