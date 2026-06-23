@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
 import { View, Text, StyleSheet, FlatList } from 'react-native'
 import { supabase } from '../lib/supabase'
-import { useAuth } from '../lib/auth'
+import type { Profile } from '../models/Profile'
 
-export function CallSummaryScreen() {
-  const { employee } = useAuth()
+export function CallSummaryScreen({ route }: any) {
+  const profile: Profile | undefined = route.params?.profile
   const [logs, setLogs] = useState<any[]>([])
   const [stats, setStats] = useState({ total: 0, confirmed: 0, no_answer: 0, refused: 0, wrong_number: 0 })
 
@@ -15,7 +15,7 @@ export function CallSummaryScreen() {
       .from('call_logs')
       .select('*, parcels(original_barcode, client_name)')
       .gte('call_started_at', today.toISOString())
-      .eq('caller_id', employee?.id)
+      .eq('caller_id', profile?.id)
       .order('call_started_at', { ascending: false })
       .then(({ data }) => {
         if (data) {
@@ -25,7 +25,7 @@ export function CallSummaryScreen() {
           setStats(counts)
         }
       })
-  }, [employee])
+  }, [profile])
 
   return (
     <View style={styles.container}>

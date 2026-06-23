@@ -1,0 +1,9 @@
+<resources>
+    <color name="screen_background">#F6F8FB</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="primary">#155EEF</color>
+    <color name="primary_dark">#0B3B8F</color>
+    <color name="text_primary">#101828</color>
+    <color name="text_secondary">#475467</color>
+</resources>
+

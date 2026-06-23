@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
-import { View, Text, TouchableOpacity, StyleSheet, FlatList, Linking, Alert } from 'react-native'
+import { View, Text, TouchableOpacity, StyleSheet, FlatList, Linking } from 'react-native'
 import { supabase } from '../lib/supabase'
-import { useAuth } from '../lib/auth'
+import type { Profile } from '../models/Profile'
 
 interface ParcelGroup {
   client_phone: string
@@ -11,8 +11,13 @@ interface ParcelGroup {
   priority: number
 }
 
-export function CallQueueScreen({ navigation }: any) {
-  const { employee } = useAuth()
+interface Props {
+  navigation: any
+  profile: Profile
+  onBackToHome: () => void
+}
+
+export function CallQueueScreen({ navigation, profile, onBackToHome }: Props) {
   const [groups, setGroups] = useState<ParcelGroup[]>([])
   const [stats, setStats] = useState({ called: 0, remaining: 0 })
 
@@ -62,7 +67,7 @@ export function CallQueueScreen({ navigation }: any) {
         status: 'no_answer', call_attempt_count: (group.parcels[0] as any).call_attempt_count + 1,
         last_called_at: new Date().toISOString(), next_call_after: new Date(Date.now() + 2 * 3600000).toISOString(),
       }).eq('id', id)
-      await supabase.from('call_logs').insert({ parcel_id: id, client_phone: group.client_phone, outcome: 'no_answer', caller_id: employee?.id })
+      await supabase.from('call_logs').insert({ parcel_id: id, client_phone: group.client_phone, outcome: 'no_answer', caller_id: profile.id })
     }
     loadQueue()
   }
@@ -77,9 +82,12 @@ export function CallQueueScreen({ navigation }: any) {
     <View style={styles.container}>
       <View style={styles.header}>
         <View>
-          <Text style={styles.name}>{employee?.name}</Text>
+          <Text style={styles.name}>{profile.displayName}</Text>
           <Text style={styles.role}>Caller</Text>
         </View>
+        <TouchableOpacity onPress={onBackToHome} style={{ paddingHorizontal: 8 }}>
+          <Text style={{ color: '#2563eb', fontSize: 14 }}>Home</Text>
+        </TouchableOpacity>
         <Text style={styles.stats}>{stats.remaining} remaining</Text>
       </View>
 

@@ -7,8 +7,28 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "splash": { "backgroundColor": "#ffffff" },
-    "ios": { "supportsTablet": true, "bundleIdentifier": "com.parcelhub.caller" },
-    "android": { "adaptiveIcon": { "backgroundColor": "#ffffff" }, "package": "com.parcelhub.caller" }
+    "splash": {
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.parcelhub.caller"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.parcelhub.caller"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "630fdcee-f303-44df-894c-52406348c88a"
+      }
+    },
+    "owner": "adytroj",
+    "plugins": [
+      "expo-sqlite",
+      "expo-asset"
+    ]
   }
 }
