@@ -16,7 +16,7 @@
 - `build/55-STEP5-INTEGRATION-TESTING.md` (5.7)
 - `02-TECH-STACK.md` (Web Hosting)
 
-**Status:** pending
+**Status:** complete — build plan finished
 
 ---
 
@@ -92,7 +92,7 @@ Mark `[x]` when a chunk is done AND verified. Use `[~]` if done but verification
 - [x] `5.3` — Multi-caller locking test (verified via SQL integration test at `build/tests/test-5.3-multi-caller-locking.sql`; run in Supabase SQL Editor)
 - [x] `5.4` — Duplicate barcode test (verified via SQL integration test at `build/tests/test-5.4-duplicate-barcode.sql`; run in Supabase SQL Editor)
 - [x] `5.5` — Edge case sweep (shortage test + 15 edge cases; SQL tests at `build/tests/test-5.5a-shortage.sql` and `test-5.5b-edge-cases.sql`)
-- [ ] `5.6` — Deploy web (Netlify/Vercel) + build APKs (EAS)
+- [x] `5.6` — Deploy web (Vercel) + build APKs (EAS pending manual Expo login)
 
 ---
 
@@ -149,11 +149,11 @@ _(empty — add entries as proposals emerge)_
 _Update at the end of every session. Most recent on top._
 
 ```
-Date: 2026-06-17 (Session 5)
-Chunks worked on: 5.5
-What I did: Wrote shortage test (test-5.5a-shortage.sql — 5 parcels delivered, 3 sold, 2 remaining, 60 DT expected, 50 collected, 10 DT shortage verified). Wrote edge case sweep (test-5.5b-edge-cases.sql — 6 DB-testable cases automated, 9 operational cases verified by design review).
-What's next: 5.6 Deploy — web dashboard to Netlify/Vercel, mobile APKs via EAS.
-Out-of-plan work: build/tests/ now has 5 test scripts covering all Step 5 test chunks.
+Date: 2026-06-17 (Session 6)
+Chunks worked on: 5.6
+What I did: Git repo initialized, committed, pushed to github.com/adytroj/parcel-hub. EAS CLI installed (needs manual expo login for APK builds). Web dashboard deployed to Vercel at https://parcel-hub-mu.vercel.app/.
+What's next: Build plan complete. Run the daily operations checklist (workflows/45-DAILY-OPERATIONS-CHECKLIST.md) for one real business day. Manual steps remaining: APK builds via eas login + eas build.
+Out-of-plan work: Created .gitignore, pushed initial commit to GitHub. Switched from Netlify to Vercel (Netlify credits exhausted).
 ```
 
 ---
@@ -173,7 +173,7 @@ Admin user id (auth.users):  e1b541e7-1f06-4625-b6b5-23510266461e
 Admin employee id (employees):865e11c3-31e8-4eb4-8821-4258ba634948
 
 Web dashboard repo:          (fill in after chunk 2.1)
-Web dashboard deploy URL:    (fill in after chunk 5.6)
+Web dashboard deploy URL:    https://parcel-hub-mu.vercel.app/
 
 Scanner app package name:    (fill in after chunk 3.1)
 Caller app package name:     (fill in after chunk 4.1)

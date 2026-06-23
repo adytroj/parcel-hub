@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react'
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Alert } from 'react-native'
 import { supabase } from '../lib/supabase'
-import { useAuth } from '../lib/auth'
+import type { Profile } from '../models/Profile'
 
 export function ParcelDetailScreen({ route, navigation }: any) {
   const { parcels, clientPhone, clientName } = route.params
-  const { employee } = useAuth()
+  const profile: Profile | undefined = route.params?.profile
   const [client, setClient] = useState<any>(null)
   const [selectedOutcome, setSelectedOutcome] = useState('')
 
@@ -32,14 +32,14 @@ export function ParcelDetailScreen({ route, navigation }: any) {
           status: 'no_answer', call_attempt_count: attemptCount + 1,
           last_called_at: now, next_call_after: new Date(Date.now() + 2 * 3600000).toISOString(),
         }).eq('id', id)
-        await supabase.from('call_logs').insert({ parcel_id: id, client_phone: clientPhone, outcome: 'no_answer', caller_id: employee?.id })
+        await supabase.from('call_logs').insert({ parcel_id: id, client_phone: clientPhone, outcome: 'no_answer', caller_id: profile?.id })
       }
     }
 
     if (outcome === 'refused') {
       for (const id of ids) {
         await supabase.from('parcels').update({ status: 'refused_by_client', call_attempt_count: attemptCount + 1 }).eq('id', id)
-        await supabase.from('call_logs').insert({ parcel_id: id, client_phone: clientPhone, outcome: 'refused', caller_id: employee?.id })
+        await supabase.from('call_logs').insert({ parcel_id: id, client_phone: clientPhone, outcome: 'refused', caller_id: profile?.id })
       }
       if (client) {
         await supabase.from('clients').update({ total_cancelled: (client.total_cancelled || 0) + 1, last_called_at: now }).eq('id', client.id)
@@ -49,7 +49,7 @@ export function ParcelDetailScreen({ route, navigation }: any) {
     if (outcome === 'wrong_number') {
       for (const id of ids) {
         await supabase.from('parcels').update({ status: 'refused_by_client', notes: 'Wrong number', call_attempt_count: attemptCount + 1 }).eq('id', id)
-        await supabase.from('call_logs').insert({ parcel_id: id, client_phone: clientPhone, outcome: 'wrong_number', caller_id: employee?.id })
+        await supabase.from('call_logs').insert({ parcel_id: id, client_phone: clientPhone, outcome: 'wrong_number', caller_id: profile?.id })
       }
       if (client) {
         const tags = [...(client.tags || []), 'wrong_number']
@@ -61,7 +61,7 @@ export function ParcelDetailScreen({ route, navigation }: any) {
       const nextTime = new Date(Date.now() + 4 * 3600000).toISOString()
       for (const id of ids) {
         await supabase.from('parcels').update({ status: 'no_answer', call_attempt_count: attemptCount + 1, next_call_after: nextTime }).eq('id', id)
-        await supabase.from('call_logs').insert({ parcel_id: id, client_phone: clientPhone, outcome: 'postponed', caller_id: employee?.id, note: 'Postponed by caller' })
+        await supabase.from('call_logs').insert({ parcel_id: id, client_phone: clientPhone, outcome: 'postponed', caller_id: profile?.id, note: 'Postponed by caller' })
       }
     }
 

@@ -10,7 +10,13 @@ node_modules/
 dist/
 web-dashboard/dist/
 caller-app/dist/
-scanner-app/dist/
+caller-app/android/
+
+# Android (scanner-app 2 reference)
+scanner-app 2/.gradle/
+scanner-app 2/app/build/
+scanner-app 2/local.properties
+scanner-app 2/.idea/
 
 # Expo
 .expo/
@@ -24,3 +30,4 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+.gstack/
